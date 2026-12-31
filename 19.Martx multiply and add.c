@@ -1,0 +1,65 @@
+#include <stdio.h>
+int main(){
+    int a[100][100], b[100][100], sum[100][100], mul[100][100]={0} , r1,r2,c1,c2,i,j,k;
+    printf("Enter the number of rows and coloums for first matrix: ");
+    scanf("%d %d",&r1,&c1);
+
+    printf("Enter the number of rows and coloums for second matrix: ");
+    scanf("%d %d",&r2,&c2);
+
+    printf("Enter elements of first matrix: ");
+    for(i=0;i<r1;i++)
+        {for(j=0;j<c1;j++)
+            scanf("%d",&a[i][j]);
+        }
+    
+    printf("Enter elements of second matrix: ");
+    for(i=0;i<r2;i++)
+        {for(j=0;j<c2;j++)
+            scanf("%d",&b[i][j]);
+        }
+
+    //Checking for addition
+    if(r1==r2 && c1==c2)
+    {
+        for(i=0;i<r1;i++)
+            {for(j=0;j<c1;j++)
+            sum[i][j]=a[i][j]+b[i][j];
+            }
+        printf("The sum of two matrix are: \n");
+
+        for(i=0;i<r1;i++)
+            {for(j=0;j<c1;j++)
+            printf("%d ", sum[i][j]);    
+
+            printf("\n");
+            }
+    }
+
+    else
+        printf("matrix addition is not possible");
+
+    //Check multiplication
+    if(c1==r2)
+    {
+        for(i=0;i<r1;i++)
+            {for(j=0;j<c2;j++)
+                {mul[i][j] = 0;
+                for(k=0;k<c1;k++)
+                    mul[i][j] = mul[i][j]+a[i][k]*b[k][j];
+                 
+                }
+             }
+
+        printf("Multiplication of matrix is: \n");
+        for(i=0;i<r1;i++)
+            {for(j=0;j<c2;j++)
+            printf("%d ", mul[i][j]);    
+
+            printf("\n");
+            }
+    }
+    else
+        printf("Matrix multiplication is not possible");
+    return 0;
+}
